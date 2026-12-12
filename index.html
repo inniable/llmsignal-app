@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLMSignal — AI Search Optimization (GEO), llms.txt &amp; Schema Studio</title>
+  <meta name="description" content="Make your website citation-ready for ChatGPT, Perplexity, Claude, and Gemini. Generate spec-compliant llms.txt, AI robots.txt policies, Schema.org JSON-LD, and GEO audit reports in seconds." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">LS</span>
+        <span class="logo-text">LLMSignal</span>
+        <span class="logo-tag">GEO Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#studio">Live Studio</a>
+        <a href="#pricing">Pricing ($19 LTD)</a>
+        <a href="#faq">FAQ</a>
+        <button id="btn-pro-nav" class="btn-pro">Unlock Pro · $19 LTD</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">2026 Generative Engine Optimization (GEO) Toolkit · 100% Client-Side</div>
+      <h1>Get Your Website Cited by<br /><span class="gradient-text">ChatGPT, Perplexity &amp; Claude</span></h1>
+      <p class="hero-sub">
+        Generate spec-compliant <code>llms.txt</code>, granular AI crawler <code>robots.txt</code> rules, validated <strong>Schema.org JSON-LD</strong>, and an instant <strong>AI-Readiness Score</strong> in 30 seconds — zero backend, zero subscription bloat.
+      </p>
+      <div class="hero-cta">
+        <a href="#studio" class="btn-primary-lg">Launch Free Generator</a>
+        <button id="btn-load-saas" class="btn-secondary-lg">Try Live B2B SaaS Example</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>llmstxt.org</strong><span>100% Spec Compliant</span></div>
+        <div><strong>7 AI Crawlers</strong><span>GPTBot · ClaudeBot · PerplexityBot</span></div>
+        <div><strong>$0 / mo</strong><span>Runs 100% in Browser</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="studio" class="studio-wrap">
+    <div class="studio-topbar">
+      <div class="presets">
+        <span class="presets-label">Quick Presets:</span>
+        <button class="preset-btn active" data-preset="saas">B2B SaaS</button>
+        <button class="preset-btn" data-preset="ecommerce">E-Commerce</button>
+        <button class="preset-btn" data-preset="media">Blog / Media</button>
+      </div>
+      <div class="score-pill-wrap">
+        <span class="score-label">AI-Readiness (GEO) Score</span>
+        <span id="geo-score-badge" class="geo-score-badge">92 / 100 · Grade A</span>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Left Column: Inputs -->
+      <section class="card input-card">
+        <h2>1. Site Identity &amp; Pages</h2>
+
+        <div class="field-grid">
+          <label>Site / Brand Name
+            <input id="in-name" type="text" placeholder="Acme Analytics" />
+          </label>
+          <label>Canonical Website URL
+            <input id="in-url" type="url" placeholder="https://acmeanalytics.com" />
+          </label>
+        </div>
+
+        <label>One-Sentence Value Proposition (Used in llms.txt &amp; JSON-LD)
+          <textarea id="in-summary" rows="2" placeholder="Clear, factual summary of what your product or site does..."></textarea>
+        </label>
+
+        <div class="field-grid">
+          <label>Site Category
+            <select id="in-type">
+              <option value="SoftwareApplication">SaaS / Web Application</option>
+              <option value="Organization">Company / Agency</option>
+              <option value="OnlineStore">E-Commerce Store</option>
+              <option value="Blog">Media / Editorial Blog</option>
+            </select>
+          </label>
+          <label>Pricing Model (Optional)
+            <input id="in-price" type="text" placeholder="Free tier + $29/mo Pro" />
+          </label>
+        </div>
+
+        <div class="section-divider">
+          <h3>Key URLs for <code>llms.txt</code></h3>
+          <button id="btn-add-page" type="button" class="btn-mini">+ Add Page</button>
+        </div>
+        <div id="pages-list" class="pages-list"></div>
+
+        <div class="section-divider">
+          <h3>AI Crawler Policy (<code>robots.txt</code>)</h3>
+          <button id="btn-preset-allow-search" type="button" class="btn-mini">Recommended (Allow Search, Block Training)</button>
+        </div>
+        <div id="crawlers-grid" class="crawlers-grid"></div>
+      </section>
+
+      <!-- Right Column: Live Outputs -->
+      <section class="card output-card">
+        <div class="output-tabs">
+          <button class="out-tab active" data-out="llmstxt">llms.txt</button>
+          <button class="out-tab" data-out="robots">robots.txt</button>
+          <button class="out-tab" data-out="schema">JSON-LD Schema</button>
+          <button class="out-tab" data-out="audit">GEO Audit Report</button>
+        </div>
+
+        <div class="output-toolbar">
+          <span id="output-meta" class="output-meta">~180 tokens · Ready to deploy at /llms.txt</span>
+          <div class="output-actions">
+            <button id="btn-copy" class="btn-mini">Copy</button>
+            <button id="btn-download" class="btn-mini btn-accent">Download File</button>
+            <button id="btn-export-bundle" class="btn-mini btn-pro-mini">Export Pro Bundle</button>
+          </div>
+        </div>
+
+        <pre id="code-output" class="code-output"></pre>
+        <div id="audit-output" class="audit-output hidden"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="section-head">
+      <h2>Simple One-Time Pricing — No Recurring Subscription</h2>
+      <p>Start free right now. Upgrade once to unlock unlimited sites, full-context <code>llms-full.txt</code> export, and white-label client GEO audit PDFs.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-num">$0 <span>forever</span></div>
+        <ul class="price-list">
+          <li>Spec-compliant <code>llms.txt</code> generator</li>
+          <li>7-bot AI <code>robots.txt</code> policy builder</li>
+          <li>Schema.org <code>JSON-LD</code> generator</li>
+          <li>Live AI-Readiness (GEO) Score (0–100)</li>
+        </ul>
+        <a href="#studio" class="btn-secondary-full">Use Free Now</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="popular-tag">LIMITED LAUNCH · LIFETIME DEAL</div>
+        <div class="price-tier">Pro Lifetime</div>
+        <div class="price-num">$19 <span>one-time</span></div>
+        <ul class="price-list">
+          <li>Everything in Free, unlimited projects</li>
+          <li><strong>1-Click Full Bundle Export</strong> (<code>llms.txt</code> + <code>llms-full.txt</code> + <code>robots.txt</code> + <code>schema.html</code>)</li>
+          <li><strong>White-Label Client GEO Audit PDF Report</strong> (Print / Save PDF)</li>
+          <li>Custom FAQ Schema &amp; Multi-Site Presets</li>
+          <li>Lifetime updates, $0/mo recurring fees</li>
+        </ul>
+        <button id="btn-buy-pro" class="btn-primary-full">Get Pro Lifetime — $19</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Agency / White-Label</div>
+        <div class="price-num">$49 <span>one-time</span></div>
+        <ul class="price-list">
+          <li>Everything in Pro Lifetime</li>
+          <li>Commercial rights for unlimited client audits</li>
+          <li>Custom agency branding on GEO PDF reports</li>
+          <li>Priority template updates for new AI bots</li>
+        </ul>
+        <button id="btn-buy-agency" class="btn-secondary-full">Get Agency License — $49</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>What is <code>llms.txt</code> and why does it matter?</h4>
+        <p><code>llms.txt</code> is an open web standard placed at <code>yourdomain.com/llms.txt</code> that gives AI models (ChatGPT, Claude, Perplexity, Gemini) a clean, token-efficient map of your most important documentation, pricing, and product pages.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Should I allow or block AI crawlers in <code>robots.txt</code>?</h4>
+        <p>Most sites allow live AI search &amp; citation bots (<code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>) so they show up in AI answers, while optionally blocking bulk training crawlers (<code>GPTBot</code>, <code>CCBot</code>). LLMSignal sets this up in one click.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Does LLMSignal send my site data to any server?</h4>
+        <p>No. LLMSignal runs 100% locally inside your browser. Your drafts, URLs, and generated files never touch a third-party backend.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong>LLMSignal</strong> — Generative Engine Optimization (GEO) Studio · Built for the AI Search Era.</div>
+  </footer>
+
+  <!-- Pro Checkout / License Key Unlock Modal -->
+  <div id="pro-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-pill">LLMSignal Pro · $19 Lifetime Deal</div>
+      <h3>Unlock Full Bundle Export &amp; Client PDF Reports</h3>
+      <p class="modal-desc">
+        Get lifetime access to 1-click multi-file export (<code>llms.txt</code> + <code>llms-full.txt</code> + <code>robots.txt</code> + <code>schema.html</code>) and printable white-label GEO Audit Reports.
+      </p>
+      <div class="checkout-box">
+        <a id="checkout-link" class="btn-primary-full" href="https://www.paypal.com/paypalme/" target="_blank" rel="noopener">
+          Proceed to $19 One-Time Checkout →
+        </a>
+        <div class="demo-note">Evaluating LLMSignal? Enter demo key <code>LLMSIGNAL-PRO-2026</code> below to test Pro features immediately.</div>
+      </div>
+      <label class="license-label">Already have a license key?
+        <div class="license-row">
+          <input id="in-license" type="text" placeholder="LLMSIGNAL-PRO-2026" />
+          <button id="btn-activate" class="btn-mini btn-accent">Activate</button>
+        </div>
+      </label>
+      <div id="license-msg" class="license-msg"></div>
+      <div class="modal-footer">
+        <button id="btn-close-modal" class="btn-mini">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
