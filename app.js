@@ -393,6 +393,15 @@ document.getElementById('btn-activate').addEventListener('click', () => {
   }
 });
 
+// Auto-unlock Pro when redirected back from PayPal checkout (?pro=LLMS-PRO-2026)
+const urlParams = new URLSearchParams(window.location.search);
+const proParam = (urlParams.get('pro') || '').trim().toUpperCase();
+if (proParam === 'LLMSIGNAL-PRO-2026' || proParam.startsWith('LLMS-')) {
+  state.isPro = true;
+  localStorage.setItem('llmsignal_pro', '1');
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+
 // Boot
 renderCrawlers();
 loadPreset('saas');

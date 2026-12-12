@@ -7,10 +7,9 @@
 
 ---
 
-## 1. Quick Revenue Setup (5 Minutes — Before Listing or Posting)
-1. Create a **$19 Lifetime Deal** checkout link on **Gumroad** (supports PayPal payouts!) or **PayPal.me** (`https://www.paypal.com/paypalme/<your-handle>/19`).
-2. Replace `https://www.paypal.com/paypalme/` inside `index.html` (`id="checkout-link"`) with your exact checkout link, then `git push`.
-3. Set Gumroad's post-purchase receipt message to deliver a license key starting with `LLMS-` (e.g., `LLMS-PRO-2026-8841`) — `app.js` validates any `LLMS-*` key automatically!
+## 1. Live Payment & Auto-Activation (Configured!)
+- **Live $19 PayPal / Card Checkout Link:** https://www.paypal.com/ncp/payment/4UP5THJCWVKXQ
+- **Auto-Return URL:** `https://inniable.github.io/llmsignal-app/?pro=LLMS-PRO-2026` (automatically unlocks Pro Lifetime in the customer's browser immediately upon payment completion!).
 
 ---
 
